@@ -1,0 +1,18 @@
+[package]
+name = "reflexwright-ui"
+description = "The workstation: panels, charts and commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
+reflexwright-engine = { path = "../engine" }
+reflexwright-studio = { path = "../studio" }
+rfd = "0.18.0"
+
+[dev-dependencies]
+png = "0.18"

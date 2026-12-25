@@ -1,0 +1,22 @@
+[package]
+name = "reflexwright-app"
+description = "Reflexwright as a window and as a command line program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+default-run = "reflexwright"
+
+[[bin]]
+name = "reflexwright"
+path = "src/main.rs"
+
+[[bin]]
+name = "reflex"
+path = "src/bin/reflex.rs"
+
+[dependencies]
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "glow", "wayland", "x11"] }
+reflexwright-ui = { path = "../ui" }

@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/diellirexhaj/reflexwright"
+rust-version = "1.95"
+
+# Training is far too slow without optimisation, so tests and debug builds optimise it too.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package.reflexwright-engine]
+opt-level = 3
+
+[profile.dev.package.reflexwright-studio]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
